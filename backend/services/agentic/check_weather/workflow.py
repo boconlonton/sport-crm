@@ -1,10 +1,10 @@
 from langgraph.graph import StateGraph, END
 
-from services.agentic.state import AgentState
+from services.agentic.state import BaseAgentState
 from services.agentic.nodes import call_model, make_call_tool, should_continue
 from services.agentic.check_weather.tools import tools
 
-workflow = StateGraph(AgentState)
+workflow = StateGraph(BaseAgentState)
 
 workflow.add_node("llm", call_model)
 workflow.add_node("tools", make_call_tool(tools))

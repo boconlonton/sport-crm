@@ -1,7 +1,7 @@
 from langchain_core.messages import ToolMessage
 from langchain_core.runnables import RunnableConfig
 
-from services.agentic.state import AgentState
+from services.agentic.state import BaseAgentState as AgentState
 from services.agentic.models.hf_model import model
 
 

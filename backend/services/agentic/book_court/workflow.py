@@ -6,6 +6,7 @@ from langgraph.checkpoint.memory import MemorySaver
 from langchain_core.messages import AIMessage, HumanMessage, SystemMessage
 
 from services.agentic.models.hf_model import model
+from services.booking import booking_service
 
 from .state import BookCourtState
 
@@ -33,27 +34,13 @@ def detect_booking_information(state: BookCourtState) -> BookCourtState:
     return state
 
 
-def find_available_courts(data: dict, booking_date: str, booking_time_from: str, booking_time_to: str, number_of_courts: int) -> list:
-    available_courts = set[str]()
-    for court, schedule in data.items():
-        if schedule.get(booking_date) is not None:
-            for time, status in schedule.get(booking_date).items():
-                if status == "available" and time >= booking_time_from and time <= booking_time_to:
-                    available_courts.add(court)
-                    if len(available_courts) == number_of_courts:
-                        break
-    return available_courts
-
 def check_availability(state: BookCourtState) -> BookCourtState:
-    data = json.load(open("data/court-schedule.json"))
-    available_courts = find_available_courts(
-        data, 
-        state["booking_date"], 
-        state["booking_time_from"], 
-        state["booking_time_to"], 
-        state["number_of_courts"]
+    state["available_courts"] = booking_service.get_available_courts(
+        state["booking_date"],
+        state["booking_time_from"],
+        state["booking_time_to"],
+        state["number_of_courts"],
     )
-    state["available_courts"] = available_courts
     return state
 
 
